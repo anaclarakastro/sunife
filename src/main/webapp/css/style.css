@@ -1,0 +1,275 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BASE ===== */
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== MENU LATERAL ===== */
+.menu-lateral {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 100%;
+    background-color: #222;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px 20px;
+}
+
+.menu-lateral .logo {
+    color: #fff;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.menu-lateral ul {
+    list-style: none;
+    margin-top: 40px;
+}
+
+.menu-lateral ul li {
+    margin: 10px 0;
+}
+
+.menu-lateral ul li a {
+    display: block;
+    color: #ddd;
+    padding: 12px 15px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.menu-lateral ul li a:hover {
+    background-color: #444;
+    color: #fff;
+}
+
+/* ===== BOTÕES DO MENU ===== */
+.botoes-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.btn-azul, .btn-vermelho {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-azul {
+    background-color: #007bff;
+}
+.btn-azul:hover {
+    background-color: #0056b3;
+}
+
+.btn-vermelho {
+    background-color: #cc0000;
+}
+.btn-vermelho:hover {
+    background-color: #a30000;
+}
+
+/* ===== CONTEÚDO PRINCIPAL ===== */
+.conteudo {
+    margin-left: 260px;
+    flex: 1;
+    padding: 30px;
+}
+
+/* ===== CARROSSEL ===== */
+.carrossel {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    background-color: #fff;
+}
+
+.slides {
+    display: flex;
+    width: 300%;
+    animation: slide 15s infinite;
+}
+
+.slides img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+@keyframes slide {
+    0% { transform: translateX(0); }
+    33% { transform: translateX(-100%); }
+    66% { transform: translateX(-200%); }
+    100% { transform: translateX(0); }
+}
+
+/* ===== BARRA DE BUSCA ===== */
+.busca {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0 40px;
+}
+
+.busca input {
+    width: 60%;
+    padding: 10px;
+    border-radius: 6px 0 0 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.busca button {
+    background-color: #007bff;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.busca button:hover {
+    background-color: #0056b3;
+}
+
+/* ===== CURSOS EM DESTAQUE ===== */
+.destaques {
+    text-align: center;
+}
+
+.destaques h2 {
+    color: #003366;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background-color: #fff;
+    width: 280px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #003366;
+    margin: 10px;
+    font-size: 18px;
+}
+
+.card p {
+    color: #555;
+    font-size: 14px;
+    margin: 0 10px 15px;
+}
+
+.btn-detalhes {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-bottom: 15px;
+}
+
+.btn-detalhes:hover {
+    background-color: #0056b3;
+}
+
+/* ===== BOLINHA DO USUÁRIO ===== */
+.user-bubble {
+    position: fixed;
+    bottom: 20px;
+    right: 25px;
+    background: #fff;
+    border: 2px solid #007bff;
+    border-radius: 30px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.user-bubble img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.user-bubble span {
+    font-weight: 600;
+    color: #003366;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 900px) {
+    .menu-lateral {
+        position: relative;
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        height: auto;
+        padding: 10px;
+    }
+
+    .conteudo {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .slides img {
+        height: 200px;
+    }
+
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
