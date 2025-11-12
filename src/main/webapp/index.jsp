@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <title>SUNIFE | Sistema Unificado de Formação e Ensino</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
 
@@ -42,14 +43,25 @@
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="conteudo">
 
-        <!-- CARROSSEL -->
-        <section class="carrossel">
-            <div class="slides">
-                <img src="img/banner1.jpg" alt="Banner 1">
-                <img src="img/banner2.jpg" alt="Banner 2">
-                <img src="img/banner3.jpg" alt="Banner 3">
-            </div>
-        </section>
+<!-- CARROSSEL -->
+<section class="carrossel">
+  <div class="slides">
+    <div class="slide active">
+      <img src="img/banner1.jpg" alt="Banner 1">
+    </div>
+    <div class="slide">
+      <img src="img/banner2.jpg" alt="Banner 2">
+    </div>
+    <div class="slide">
+      <img src="img/banner3.jpg" alt="Banner 3">
+    </div>
+  </div>
+
+  <!-- Botões de navegação -->
+  <button class="seta prev">❮</button>
+  <button class="seta next">❯</button>
+</section>
+
 
         <!-- BARRA DE BUSCA -->
         <section class="busca">

@@ -102,31 +102,67 @@ body {
 
 /* ===== CARROSSEL ===== */
 .carrossel {
-    width: 100%;
-    overflow: hidden;
-    border-radius: 10px;
-    margin-bottom: 30px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    background-color: #fff;
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 380px;
+  margin: 0 auto 50px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  background: #fff;
 }
 
+/* Contêiner de slides */
 .slides {
-    display: flex;
-    width: 300%;
-    animation: slide 15s infinite;
+  display: flex;
+  transition: transform 1s ease-in-out;
+  width: 100%;
+  height: 100%;
 }
 
-.slides img {
-    width: 100%;
-    height: 350px;
-    object-fit: cover;
+/* Cada slide */
+.slide {
+  min-width: 100%;
+  height: 100%;
 }
 
-@keyframes slide {
-    0% { transform: translateX(0); }
-    33% { transform: translateX(-100%); }
-    66% { transform: translateX(-200%); }
-    100% { transform: translateX(0); }
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Setas de navegação */
+.seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seta:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Setas posicionadas */
+.seta.prev {
+  left: 15px;
+}
+
+.seta.next {
+  right: 15px;
 }
 
 /* ===== BARRA DE BUSCA ===== */
