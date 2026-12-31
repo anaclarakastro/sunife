@@ -1,102 +1,105 @@
 package DAO;
 
-import java.sql.*;
-import java.util.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
 import Model.Curso;
 import Util.DatabaseConnection;
 
 public class CursoDAO {
 
-    // ✅ Método 1 – Listagem com busca e paginação
+    private Curso mapear(ResultSet rs) throws SQLException {
+        Curso c = new Curso();
+        c.setId(rs.getInt("id"));
+        c.setNome(rs.getString("nome"));
+        c.setTurno(rs.getString("turno"));
+        c.setDescricao(rs.getString("descricao"));
+        return c;
+    }
+
+    // Listagem com busca e paginação
     public List<Curso> listarCursos(String busca, int offset, int limit) {
         List<Curso> lista = new ArrayList<>();
-        String sql = "SELECT * FROM cursos";
+        boolean comBusca = busca != null && !busca.isEmpty();
 
-        if (busca != null && !busca.isEmpty()) {
+        String sql = "SELECT id, nome, turno, descricao FROM cursos";
+        if (comBusca) {
             sql += " WHERE nome LIKE ? OR turno LIKE ?";
         }
-        sql += " LIMIT ?, ?";
+        sql += " ORDER BY id LIMIT ? OFFSET ?";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             int i = 1;
-            if (busca != null && !busca.isEmpty()) {
+            if (comBusca) {
                 ps.setString(i++, "%" + busca + "%");
                 ps.setString(i++, "%" + busca + "%");
             }
-            ps.setInt(i++, offset);
-            ps.setInt(i, limit);
+            ps.setInt(i++, limit);
+            ps.setInt(i, offset);
 
-            ResultSet rs = ps.executeQuery();
-
-            while (rs.next()) {
-                Curso c = new Curso();
-                c.setId(rs.getInt("id"));
-                c.setNome(rs.getString("nome"));
-                c.setTurno(rs.getString("turno"));
-                lista.add(c);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapear(rs));
+                }
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
         return lista;
     }
 
-    // ✅ Método 2 – Listagem simples (sem paginação ou busca)
+    // Listagem simples (sem busca nem paginação)
     public List<Curso> listarCursos() {
         List<Curso> lista = new ArrayList<>();
-        String sql = "SELECT * FROM cursos";
+        String sql = "SELECT id, nome, turno, descricao FROM cursos ORDER BY id";
 
         try (Connection con = DatabaseConnection.getConnection();
              Statement st = con.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
-                Curso c = new Curso();
-                c.setId(rs.getInt("id"));
-                c.setNome(rs.getString("nome"));
-                c.setTurno(rs.getString("turno"));
-                lista.add(c);
+                lista.add(mapear(rs));
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
         return lista;
     }
 
-    // ✅ Método 3 – Contar cursos (usado para paginação)
+    // Conta cursos (usado na paginação)
     public int contarCursos(String busca) {
+        boolean comBusca = busca != null && !busca.isEmpty();
         String sql = "SELECT COUNT(*) FROM cursos";
-        if (busca != null && !busca.isEmpty()) {
+        if (comBusca) {
             sql += " WHERE nome LIKE ? OR turno LIKE ?";
         }
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            if (busca != null && !busca.isEmpty()) {
+            if (comBusca) {
                 ps.setString(1, "%" + busca + "%");
                 ps.setString(2, "%" + busca + "%");
             }
-
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) return rs.getInt(1);
-
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return rs.getInt(1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
         return 0;
     }
 
-    // ✅ Método 4 – Excluir curso
+    // Excluir curso
     public void excluirCurso(int id) {
-        String sql = "DELETE FROM cursos WHERE id=?";
+        String sql = "DELETE FROM cursos WHERE id = ?";
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);

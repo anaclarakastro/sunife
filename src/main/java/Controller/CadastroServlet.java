@@ -1,6 +1,8 @@
 package Controller;
 
 import java.io.IOException;
+import java.sql.SQLException;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -8,8 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import DAO.CadastrarUsuarioDAO;
-import DAO.LoginDAO;
+import DAO.UsuarioDAO;
 import Model.Usuario;
 
 @WebServlet("/CadastroServlet")
@@ -20,44 +21,69 @@ public class CadastroServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // Cria o DAO para cadastrar o usuário
-        CadastrarUsuarioDAO cadastroDAO = new CadastrarUsuarioDAO();
+        request.setCharacterEncoding("UTF-8");
 
-        // Pega os dados do formulário
-        String nome = request.getParameter("nome");
-        String email = request.getParameter("email");
-        String senha = request.getParameter("senha");
+        String nome = limpar(request.getParameter("nome"));
+        String email = limpar(request.getParameter("email"));
+        String senha = request.getParameter("senha") == null ? "" : request.getParameter("senha");
 
-        // Cria o objeto usuário
-        Usuario novoUsuario = new Usuario();
-        novoUsuario.setNome(nome);
-        novoUsuario.setEmail(email);
-        novoUsuario.setSenha(senha);
-        novoUsuario.setTipo("usuario"); // padrão, pode ser "admin" em outro caso
+        if (nome.isEmpty() || email.isEmpty() || senha.isEmpty()) {
+            voltarComErro(request, response, "Preencha todos os campos.");
+            return;
+        }
+        if (!email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+            voltarComErro(request, response, "Email inválido.");
+            return;
+        }
+        if (senha.length() < 6) {
+            voltarComErro(request, response, "A senha deve ter pelo menos 6 caracteres.");
+            return;
+        }
 
-        // Tenta cadastrar no banco
-        boolean cadastrado = cadastroDAO.cadastrarUsuario(novoUsuario);
-
-        if (cadastrado) {
-            // Login automático após o cadastro
-            LoginDAO loginDAO = new LoginDAO();
-            Usuario usuarioLogado = loginDAO.validarLogin(email, senha);
-
-            if (usuarioLogado != null) {
-                HttpSession session = request.getSession();
-                session.setAttribute("usuarioNome", usuarioLogado.getNome());
-                session.setAttribute("usuarioEmail", usuarioLogado.getEmail());
-                session.setAttribute("usuarioTipo", usuarioLogado.getTipo());
-
-                response.sendRedirect("menu.jsp");
-            } else {
-                // Caso algo dê errado no login automático
-                response.sendRedirect("login.jsp?erro=login");
+        UsuarioDAO dao = new UsuarioDAO();
+        try {
+            if (dao.emailExiste(email)) {
+                voltarComErro(request, response, "Este email já está cadastrado.");
+                return;
             }
 
-        } else {
-            // Caso o cadastro falhe
-            response.sendRedirect("cadastro.jsp?erro=cadastro");
+            Usuario novo = new Usuario();
+            novo.setNome(nome);
+            novo.setEmail(email);
+            novo.setSenha(senha);
+            novo.setTipo("usuario");   // ninguém vira admin pelo formulário
+
+            if (!dao.cadastrar(novo)) {
+                voltarComErro(request, response, "Não foi possível cadastrar. Tente novamente.");
+                return;
+            }
+
+            Usuario logado = dao.autenticar(email, senha);
+            if (logado == null) {
+                response.sendRedirect(request.getContextPath() + "/login.jsp");
+                return;
+            }
+
+            HttpSession antiga = request.getSession(false);
+            if (antiga != null) antiga.invalidate();
+            HttpSession session = request.getSession(true);
+            session.setAttribute("usuarioLogado", logado);
+
+            response.sendRedirect(request.getContextPath() + "/index.jsp");
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            voltarComErro(request, response, "Erro no servidor. Tente novamente mais tarde.");
         }
+    }
+
+    private String limpar(String valor) {
+        return valor == null ? "" : valor.trim();
+    }
+
+    private void voltarComErro(HttpServletRequest request, HttpServletResponse response, String msg)
+            throws ServletException, IOException {
+        request.setAttribute("erro", msg);
+        request.getRequestDispatcher("/cadastro.jsp").forward(request, response);
     }
 }

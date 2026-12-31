@@ -1,0 +1,7 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-brand">SUNIFE</span>
+    <span>Formação e oportunidades em um só lugar.</span>
+    <a href="${pageContext.request.contextPath}/index.jsp">Voltar ao início</a>
+  </div>
+</footer>

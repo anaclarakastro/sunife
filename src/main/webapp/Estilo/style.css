@@ -1,0 +1,448 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BASE ===== */
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== MENU LATERAL ===== */
+.menu-lateral {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 100%;
+    background-color: #222;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px 20px;
+}
+
+.menu-lateral .logo {
+    color: #fff;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.menu-lateral ul {
+    list-style: none;
+    margin-top: 40px;
+}
+
+.menu-lateral ul li {
+    margin: 10px 0;
+}
+
+.menu-lateral ul li a {
+    display: block;
+    color: #ddd;
+    padding: 12px 15px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.menu-lateral ul li a:hover {
+    background-color: #444;
+    color: #fff;
+}
+
+/* ===== BOTÕES DO MENU ===== */
+.botoes-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.btn-azul, .btn-vermelho {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-azul {
+    background-color: #007bff;
+}
+.btn-azul:hover {
+    background-color: #0056b3;
+}
+
+.btn-vermelho {
+    background-color: #cc0000;
+}
+.btn-vermelho:hover {
+    background-color: #a30000;
+}
+
+
+/* === BOTÕES GLOBAIS PADRÃO LANDING PAGE === */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.btn-primary {
+    background: #1A73E8;
+    color: white !important;
+}
+
+.btn-primary:hover {
+    background: #155FCC;
+}
+
+/* ===== CONTEÚDO PRINCIPAL ===== */
+.conteudo {
+    margin-left: 260px;
+    flex: 1;
+    padding: 30px;
+}
+
+/* ===== CARROSSEL ===== */
+.carrossel {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 380px;
+  margin: 0 auto 50px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  background: #fff;
+}
+
+/* Contêiner de slides */
+.slides {
+  display: flex;
+  transition: transform 1s ease-in-out;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cada slide */
+.slide {
+  min-width: 100%;
+  height: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Setas de navegação */
+.seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seta:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Setas posicionadas */
+.seta.prev {
+  left: 15px;
+}
+
+.seta.next {
+  right: 15px;
+}
+
+/* ===== BARRA DE BUSCA ===== */
+.busca {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0 40px;
+}
+
+.busca input {
+    width: 60%;
+    padding: 10px;
+    border-radius: 6px 0 0 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.busca button {
+    background-color: #007bff;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.busca button:hover {
+    background-color: #0056b3;
+}
+
+/* ===== CURSOS EM DESTAQUE ===== */
+.destaques {
+    text-align: center;
+    width: 100%;
+}
+
+.destaques h2 {
+    text-align: center;
+}
+
+
+/* === ESTILO DE TÍTULOS DE SEÇÃO === */
+.section-title, 
+.destaques h2 {
+    color: #0A2540;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+    justify-items: center;
+}
+
+
+
+
+/* === CARD ATUALIZADO === */
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.25s;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #003366;
+    margin: 10px;
+    font-size: 18px;
+}
+
+.card p {
+    color: #555;
+    font-size: 14px;
+    margin: 0 10px 15px;
+}
+
+.btn-detalhes {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-bottom: 15px;
+}
+
+.btn-detalhes:hover {
+    background-color: #0056b3;
+}
+
+/* ===== BOLINHA DO USUÁRIO ===== */
+.user-bubble {
+    position: fixed;
+    bottom: 20px;
+    right: 25px;
+    background: #fff;
+    border: 2px solid #007bff;
+    border-radius: 30px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.user-bubble img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.user-bubble span {
+    font-weight: 600;
+    color: #003366;
+}
+
+
+/* ==== IMAGEM DE FUNDO OPAca ==== */
+body {
+    position: relative;
+    background: none; /* substitui o antigo background */
+    z-index: 1;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../img/fundo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.28; /* Ajuste a opacidade que quiser */
+    z-index: -1;
+}
+
+
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 900px) {
+    .menu-lateral {
+        position: relative;
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        height: auto;
+        padding: 10px;
+    }
+
+    .conteudo {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .slides img {
+        height: 200px;
+    }
+
+}
+
+/* === CONTAINER PADRÃO === */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+/* --- Força título e seção centralizados --- */
+.destaques {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centraliza título e conteúdo */
+    width: 100%;
+    padding: 10px 0 30px;
+    box-sizing: border-box;
+}
+
+/* garante o título centralizado e com bom espaçamento */
+.destaques h2 {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+/* --- Grid dos cards: 3 colunas, items centralizados --- */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    justify-items: center; /* centraliza cada card dentro da coluna */
+    align-items: start;    /* alinha cards ao topo para ficarem na mesma linha */
+}
+
+/* Card: deixe responsivo dentro da coluna (sem quebrar grid) */
+.card {
+    width: 100%;
+    max-width: 320px;  /* controla largura máxima do card */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.96);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* Imagem do card ocupará topo e ficar consistente */
+.card img {
+    width: 100%;
+    height: 180px; /* ajusta para todas terem mesma altura de imagem */
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Responsividade: 3 -> 2 -> 1 --- */
+@media (max-width: 900px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+    }
+
+    .card img {
+        height: 200px; /* pode ajustar para ficar mais alto no celular */
+    }
+}
+
